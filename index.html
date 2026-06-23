@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Чамд зориулсан түүх</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ CURSOR GLOW ============ -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ============ FLOATING HEARTS (global ambient layer) ============ -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <svg class="loader-heart" viewBox="0 0 100 100" width="64" height="64">
+      <path id="heartPath" d="M50 88 C20 65, 5 45, 5 28 C5 12, 18 4, 32 4 C42 4, 48 11, 50 17 C52 11, 58 4, 68 4 C82 4, 95 12, 95 28 C95 45, 80 65, 50 88 Z"
+        fill="none" stroke="url(#heartGradient)" stroke-width="2.5" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e8a3b0"/>
+          <stop offset="100%" stop-color="#d4af7a"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <p class="loader-text">Чиний төлөө бэлдэж байна<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+  </div>
+</div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ NAV DOTS ============ -->
+<nav class="section-nav" id="sectionNav" aria-label="Хэсгүүдийн жагсаалт">
+  <a href="#hero" data-label="Эхлэл" class="nav-dot active"></a>
+  <a href="#story" data-label="Түүх" class="nav-dot"></a>
+  <a href="#reasons" data-label="Шалтгаанууд" class="nav-dot"></a>
+  <a href="#gallery" data-label="Зургууд" class="nav-dot"></a>
+  <a href="#sky" data-label="Шөнө" class="nav-dot"></a>
+  <a href="#music" data-label="Дуу" class="nav-dot"></a>
+  <a href="#letter" data-label="Захидал" class="nav-dot"></a>
+  <a href="#invite" data-label="Урилга" class="nav-dot"></a>
+  <a href="#ending" data-label="Төгсгөл" class="nav-dot"></a>
+</nav>
+
+<main>
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+      <div class="aurora"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal-fade">— зөвхөн чиний нэрийн дор —</p>
+      <h1 class="hero-title">
+        <span class="line reveal-up" style="--d:0">Энэ сайтыг</span>
+        <span class="line reveal-up" style="--d:1">зөвхөн <em>чамд</em></span>
+        <span class="line reveal-up" style="--d:2">зориулж хийлээ</span>
+      </h1>
+      <p class="hero-sub reveal-fade" style="--d:3">Доош гүйлгээд... энэ бол зүгээр нэг вэбсайт биш, миний зүрхний хэсэг.</p>
+      <div class="scroll-cue reveal-fade" style="--d:4">
+        <span>Доош гүйлгэх</span>
+        <div class="scroll-line"><div class="scroll-dot"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LOVE STORY TIMELINE ============ -->
+  <section class="story" id="story">
+    <div class="section-head">
+      <p class="eyebrow">01 — Бидний түүх</p>
+      <h2 class="section-title">Энгийн мөч бүр, <br><em>үнэндээ</em> тэс өөр байсан</h2>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-line"><div class="timeline-line-fill" id="timelineFill"></div></div>
+
+      <div class="t-item" data-side="left">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="t-date">Анхны өдөр</span>
+          <h3>Нэг л харцанд бүх юм өөрчлөгдсөн</h3>
+          <p>чиний инээмсэглэлийг хэзээ ч мартахгүй. Тэр мөчид л бид хоёрын түүх эхэлсэн.</p>
+        </div>
+      </div>
+
+      <div class="t-item" data-side="right">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="t-date">Анхны хайр дурлал</span>
+          <h3>Зүрх минь өөр аяар цохилж эхэлсэн</h3>
+          <p>Чамайг бодоход өөрийн эрхгүй инээмсэглэл тогтдог болсон. Тэр мэдрэмж надад урьд хэзээ ч таалагдаагүй сайхан байсан.</p>
+        </div>
+      </div>
+
+      <div class="t-item" data-side="left">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="t-date">Хамтдаа туулсан мөчүүд</span>
+          <h3>Хамгийн жижиг зүйлс ч гэсэн дурсамж болсон</h3>
+          <p>юу ч хийгээгүй мөч бүр чамтай хамт байсан учраас л үнэхээр үнэлэх юм болж хувирсан.</p>
+        </div>
+      </div>
+
+      <div class="t-item" data-side="right">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="t-date">Өнөөдөр</span>
+          <h3>Чи миний өдрийн хамгийн тод гэрэл</h3>
+          <p>Хэдэн жил, хэдэн сар өнгөрсөн ч, чам руу харахад төрдөг мэдрэмж нэг ч хувиралгүй, харин улам гүнзгий, улам цэвэр болсон. Энэ бол зүгээр нэг түр зуурын дурлал биш байх.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. REASONS ============ -->
+  <section class="reasons" id="reasons">
+    <div class="section-head">
+      <p class="eyebrow">02 — Чамд дуртай шалтгаанууд</p>
+      <h2 class="section-title">Жагсаалт гаргавал, <br><em>хэзээ ч</em> дуусахгүй</h2>
+      <p class="section-desc">Доорх картууд дээр хулсаа аваад тавиад үзээрэй...</p>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="r-card">
+        <div class="r-icon">☾</div>
+        <h3>Чиний инээмсэглэл</h3>
+        <p>Хамгийн муу өдрийг ч гэсэн хамгийн сайхан өдөр болгож чаддаг, дулаан, цэвэр ариун инээмсэглэл чинь.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">✦</div>
+        <h3>Чиний эелдэг зүрх</h3>
+        <p>Хүн бүрт халамжтай хандах, бусдын сайн сайхныг боддог тэр сайхан сэтгэл чинь намайг үргэлж гайхшруулдаг.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">❀</div>
+        <h3>Чамтай ярилцах цаг</h3>
+        <p>Юу ч биш зүйлээс эхлээд цаг хугацааг мартуулдаг яриа, шөнө дунд хүртэл үргэлжилдэг мессеж бичилт.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">✧</div>
+        <h3>Чиний хүчтэй зориг</h3>
+        <p>Хэнээс ч айдаггүй үнэхээр мундаг шүү чи минь</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">☽</div>
+        <h3>Чиний инээд</h3>
+        <p>Жинхэнэ, чин сэтгэлийн инээд гарахад миний өдөр шууд гэрэлтдэг.</p>
+      </div>
+      <div class="r-card">
+        <div class="r-icon">✿</div>
+        <h3>Чамтай хамт байх мэдрэмж</h3>
+        <p>Юу ч хийхгүй, зүгээр хажууд чинь сууж байсан ч гэсэн "энэ бол яг таг байх ёстой газар" гэдгийг мэдэрдэг.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. GALLERY ============ -->
+  <section class="gallery" id="gallery">
+    <div class="section-head">
+      <p class="eyebrow">03 — Дурсамжийн цомог</p>
+      <h2 class="section-title">Зураг бүр <em>чамайг</em> дурсаж байна</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <figure class="g-item g-tall">
+        <img src="Screenshot 2026-06-23 122218.png" alt="Gallery photo 1" loading="lazy">
+        <figcaption>Миний хайр</figcaption>
+      </figure>
+      <figure class="g-item">
+        <img src="Screenshot 2026-06-23 122232.png" alt="Gallery photo 2" loading="lazy">
+        <figcaption>Аая ёстой хөөрхөн</figcaption>
+      </figure>
+      <figure class="g-item">
+        <img src="Screenshot 2026-06-23 122307.png" alt="Gallery photo 3" loading="lazy">
+        <figcaption>Тээр энэ хөөрхөн охинийг хараад байгаарай</figcaption>
+      </figure>
+      <figure class="g-item g-wide">
+        <img src="Screenshot 2026-06-23 122330.png" alt="Gallery photo 4" loading="lazy">
+        <figcaption>Нар жаргах үзэгдэл мэт</figcaption>
+      </figure>
+    </div>
+    <p class="gallery-hint"> Lovvv uuu so muchh baby</p>
+  </section>
+
+  <!-- ============ 5. STARRY NIGHT ============ -->
+  <section class="sky" id="sky">
+    <canvas id="starsCanvas"></canvas>
+    <div class="sky-content">
+      <p class="eyebrow eyebrow-light">04 — Одтой шөнө</p>
+      <h2 class="section-title light">Гэрэлтсэн од бүрийн <br><em>цаана нэг үг</em> нуугдаж байна</h2>
+      <p class="sky-hint">Гэрэлтэж буй од дээр дараарай ✦</p>
+    </div>
+    <div class="sky-message" id="skyMessage"></div>
+  </section>
+
+  <!-- ============ 6. MUSIC ============ -->
+  <section class="music" id="music">
+    <div class="music-card">
+      <div class="music-art">
+        <div class="music-art-glow"></div>
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-center"></div>
+        </div>
+      </div>
+      <div class="music-info">
+        <p class="eyebrow">05 — Бидний дуу</p>
+        <h3 class="music-title" id="musicTitle">close to YOU</h3>
+        <p class="music-artist" id="musicArtist">sash.</p>
+
+        <div class="music-controls">
+          <button class="play-btn" id="playBtn" aria-label="Тоглуулах">
+            <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" width="22" height="22" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+          </button>
+          <div class="visualizer" id="visualizer">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <audio id="audioPlayer" src="audio/sash-close-to-you.mp3"></audio>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. LOVE LETTER ============ -->
+  <section class="letter-section" id="letter">
+    <div class="section-head">
+      <p class="eyebrow">06 — Хайрын захидал</p>
+      <h2 class="section-title">Зүрхнээсээ бичсэн <em>үгс</em></h2>
+      <p class="section-desc">Дугтуй дээр дараад, дотор юу бичигдсэнийг уншаарай</p>
+    </div>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter-paper" id="letterPaper">
+          <div class="letter-scroll">
+            <p class="letter-greeting">Хайрт минь,</p>
+            <p>Энэ үгсийг бичиж байх үед ч гэсэн зүрх минь арай ондоошхон цохилж байна — яг л чамтай анх уулзаж байсан тэр өдрийнх шиг.</p>
+            <p>Би хэдийгээр өдөр бүр чамд хэлдэг ч, заримдаа үгээр илэрхийлэхэд хэтэрхий их зүйл байдаг. Тиймээс л би энэ бяцхан сайтыг чиний төлөө, зөвхөн чиний нэрийн дор бүтээхээр шийдсэн юм.</p>
+            <p>Чамтай танилцсанаас хойш миний өдөр бүр өөр өнгөтэй болсон. Өглөө сэрэхдээ чамайг бодох нэг л дурсамж надад инээмсэглэл өгдөг, орой унтахын өмнө чиний дуу хоолой толгойд эргэлдэхэд л би тайвширдаг.</p>
+            <p>Чи бол миний хувьд хайр гэдэг үг ямар утгатай болохыг анх жинхэнээр мэдэрсэн хүн. Чиний хажууд би өөрөөрөө байж чаддаг, айдас, түгшүүр гэж байдгийг мартдаг, зүгээр л — аз жаргалтай байдаг.</p>
+            <p>Бид хоёрын хооронд тулгарсан болоод тулгарах болзошгүй бэрхшээл бүрийг би чамтай хамт даван туулахыг хүсдэг. Учир нь чи миний хувьд зүгээр нэг хүн биш — чи бол миний гэр, миний амар тайван байдал, миний ирээдүй.</p>
+            <p>Хэрвээ нэг өдөр энэ бүх үгс мартагдсан ч, миний зүрхэнд чамд хайртай гэдэг мэдрэмж хэзээ ч мартагдахгүй гэдгийг чи мэдэж байгаасай.</p>
+            <p class="letter-signoff">Үргэлж чинийх,<br><span class="letter-signature">Чамайг хайрлагч хүн нь</span></p>
+          </div>
+        </div>
+        <div class="envelope-front">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal" id="envelopeSeal">
+            <span>♥</span>
+          </div>
+          <div class="envelope-body"></div>
+        </div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">Дугтуй дээр дараарай</p>
+    </div>
+  </section>
+
+  <!-- ============ 8. DATE INVITATION ============ -->
+  <section class="invite" id="invite">
+    <div class="invite-content" id="inviteContent">
+      <p class="eyebrow">07 — Урилга</p>
+      <h2 class="section-title">Надтай хамт дахин нэг <br><em>сайхан дурсамж</em> бүтээх үү?</h2>
+
+      <div class="invite-buttons">
+        <button class="btn-yes" id="btnYes">Тийм ээ, хүсэж байна 💕</button>
+        <button class="btn-no" id="btnNo">Бодоод үзье</button>
+      </div>
+    </div>
+
+    <div class="invite-success" id="inviteSuccess">
+      <div class="success-heart">💖</div>
+      <h2 class="success-title">Баярлалаа, хайрт минь!</h2>
+      <p class="success-text">Энэ мөчийг үргэлж дурсах болно. Дараагийн бидний дурсамжийн дэлгэрэнгүй:</p>
+      <div class="success-details">
+        <div class="detail-item">
+          <span class="detail-label">Огноо</span>
+          <span class="detail-value" id="dateValue">[2026/07/01]</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Цаг</span>
+          <span class="detail-value" id="timeValue">[10:00]</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Байршил</span>
+          <span class="detail-value" id="placeValue">[Манайд]</span>
+        </div>
+      </div>
+    </div>
+
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+  </section>
+
+  <!-- ============ 9. ENDING ============ -->
+  <section class="ending" id="ending">
+    <div class="ending-bg">
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+    </div>
+    <div class="ending-content">
+      <div class="ending-heart">♡</div>
+      <h2 class="ending-title">Энэ бол төгсгөл биш.</h2>
+      <p class="ending-sub">Бидний түүхийн дараагийн хуудасны эхлэл.</p>
+      <p class="ending-credit">— зүрх сэтгэлээсээ, зөвхөн чамд—</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
